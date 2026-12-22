@@ -180,7 +180,7 @@ Erros da API retornam um objeto `{"erro":"mensagem"}`. Entradas inválidas receb
 
 ## Testes
 
-Com Go 1.27:
+Com Go 1.27.5 (ou uma atualização de segurança posterior da série 1.27):
 
 ~~~bash
 go test ./...
@@ -207,6 +207,8 @@ govulncheck ./...
 ~~~
 
 O diretório de instalação dos comandos Go precisa estar no `PATH`.
+
+O CI usa a versão indicada em `go.mod` e a imagem de compilação do Docker acompanha essa versão. O Dependabot verifica semanalmente as dependências Go, a imagem Docker e as Actions; revise e valide suas propostas antes de integrá-las. Atualizações de segurança do próprio Go exigem manter `go.mod` e `dockerfile` alinhados.
 
 Os testes e a geração da demonstração também são executados no CI. Para rodá-los localmente:
 
